@@ -1,0 +1,185 @@
+﻿@model List<MagazaProjesi.Models.Iletisim>
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<style>
+
+    /* Mesaj tablosu */
+
+    #mesajTablosu {
+        width: 100% !important;
+        font-size: 13px;
+    }
+
+        #mesajTablosu th,
+        #mesajTablosu td {
+            padding: 10px;
+            vertical-align: middle;
+        }
+
+    /* Mesaj metni */
+
+    .mesaj-metni {
+        max-width: 250px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    /* Sil butonu */
+
+    .mesaj-sil {
+        min-width: 65px;
+        color: #963838;
+        border-color: #c88e8e;
+    }
+
+        .mesaj-sil:hover {
+            color: white;
+        }
+
+    /* DataTables alt bilgileri */
+
+    .dt-info {
+        font-size: 13px;
+        color: #727b88;
+    }
+
+    .dt-paging {
+        font-size: 13px;
+    }
+</style>
+
+<h2>Gelen Mesajlar</h2>
+
+<p class="text-muted">
+    Müşterilerden gelen iletişim mesajları
+</p>
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped"
+           id="mesajTablosu">
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Ad Soyad</th>
+                <th>E-posta</th>
+                <th>Konu</th>
+                <th>Mesaj</th>
+                <th>İşlem</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var mesaj in Model)
+            {
+                <tr>
+
+                    <td>@mesaj.IletisimId</td>
+
+                    <td>@mesaj.Ad @mesaj.Soyad</td>
+
+                    <td>@mesaj.MailAdresi</td>
+
+                    <td>@mesaj.Konu</td>
+
+                    <td class="mesaj-metni">@mesaj.Mesaj</td>
+
+                    <td>
+
+                        <form asp-action="Sil"
+                              method="post"
+                              class="m-0"
+                              onsubmit="return confirm('Mesajı silmek istediğinize emin misiniz?');">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@mesaj.IletisimId" />
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm mesaj-sil">
+
+                                Sil
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        $(document).ready(function () {
+
+            $('#mesajTablosu').DataTable({
+
+                // Turkce tablo ayarlari
+
+                language: {
+
+                    emptyTable: "Henüz gelen mesaj bulunmuyor.",
+
+                    info: "Toplam _TOTAL_ kayıt | _START_ - _END_",
+
+                    infoEmpty: "Kayıt bulunmuyor.",
+
+                    infoFiltered: "(_MAX_ kayıt içerisinden filtrelendi)",
+
+                    infoPostFix: "",
+
+                    lengthMenu: "_MENU_ kayıt göster",
+
+                    search: "Ara:",
+
+                    searchPlaceholder: "Mesaj ara...",
+
+                    zeroRecords: "Aramanıza uygun mesaj bulunamadı.",
+
+                    paginate: {
+
+                        first: "«",
+
+                        last: "»",
+
+                        next: "›",
+
+                        previous: "‹"
+
+                    }
+
+                },
+
+                pagingType: "simple_numbers",
+
+                autoWidth: false,
+
+                columnDefs: [
+
+                    { orderable: false, targets: [5] }
+
+                ]
+
+            });
+
+        });
+
+    </script>
+
+}

@@ -1,0 +1,185 @@
+﻿
+<!DOCTYPE html>
+
+<html lang="tr">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Mağaza</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/magaza.css" />
+
+</head>
+
+<body>
+
+    @* Ust menu *@
+
+    <nav class="navbar navbar-expand-lg navbar-dark site-menu">
+
+        <div class="container">
+
+            <a class="navbar-brand site-logo"
+               asp-controller="Home"
+               asp-action="Index">
+
+                MAĞAZA
+
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#siteMenu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse"
+                 id="siteMenu">
+
+                <ul class="navbar-nav me-auto">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           asp-controller="Home"
+                           asp-action="Index">
+
+                            Ana Sayfa
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           asp-controller="Hakkimizda"
+                           asp-action="Index">
+
+                            Hakkımızda
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           asp-controller="Iletisim"
+                           asp-action="Index">
+
+                            İletişim
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+                @* Kullanici giris islemleri *@
+
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <span class="text-white">
+
+                            @User.Identity.Name
+
+                        </span>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="Admin"
+                               asp-action="Index"
+                               class="btn btn-altin">
+
+                                Yönetim Paneli
+
+                            </a>
+                        }
+
+                        <form asp-controller="Login"
+                              asp-action="Cikis"
+                              method="post">
+
+                            <button type="submit"
+                                    class="btn btn-outline-light">
+
+                                Çıkış Yap
+
+                            </button>
+
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Login"
+                           asp-action="GirisYap"
+                           class="btn btn-outline-light">
+
+                            Giriş Yap
+
+                        </a>
+
+                        <a asp-controller="Login"
+                           asp-action="KayitOl"
+                           class="btn btn-altin">
+
+                            Kayıt Ol
+
+                        </a>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    @* Sayfa icerikleri *@
+
+    <main class="container mt-4">
+
+        @RenderBody()
+
+    </main>
+
+    @* Alt bilgi alani *@
+
+    <footer class="site-footer">
+
+        <h4>MAĞAZA</h4>
+
+        <p>Her tarza, her ihtiyaca.</p>
+
+        <p class="mb-0">
+            &copy; @DateTime.Now.Year Mağaza |
+            Tüm Hakları Saklıdır.
+        </p>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

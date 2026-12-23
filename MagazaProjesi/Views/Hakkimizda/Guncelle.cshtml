@@ -1,0 +1,73 @@
+﻿@model MagazaProjesi.Models.Hakkimizda
+
+@{
+    Layout = "_AdminLayout";
+    ViewBag.Title = "Hakkımızda Güncelle";
+}
+
+@* CKEditor baslatma *@
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        CKEDITOR.replace('editor', {
+            language: 'tr'
+        });
+
+    });
+
+</script>
+
+<h2>Hakkımızda Güncelle</h2>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mesaj"]
+    </div>
+}
+
+<form asp-controller="Hakkimizda"
+      asp-action="Guncelle"
+      method="post">
+
+    <div asp-validation-summary="All"
+         class="text-danger">
+    </div>
+
+    <input type="hidden"
+           asp-for="HakkimizdaId" />
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Hakkımızda Açıklaması
+        </label>
+
+        @Html.TextAreaFor(model => model.Aciklama,
+        new
+        {
+            @class = "form-control",
+            rows = "8",
+            id = "editor"
+        })
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+
+        Kaydet
+
+    </button>
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-secondary">
+
+        Ana Panele Dön
+
+    </a>
+
+</form>

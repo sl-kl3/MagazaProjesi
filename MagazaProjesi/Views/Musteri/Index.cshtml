@@ -1,0 +1,130 @@
+﻿@model List<MagazaProjesi.Models.Kullanici>
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<style>
+
+    /* Musteri tablosu */
+
+    #musteriTablosu {
+        width: 100% !important;
+        font-size: 14px;
+    }
+
+        #musteriTablosu th,
+        #musteriTablosu td {
+            padding: 10px;
+            vertical-align: middle;
+        }
+
+    /* DataTables alt bilgileri */
+
+    .dt-info {
+        font-size: 13px;
+        color: #727b88;
+    }
+
+    .dt-paging {
+        font-size: 13px;
+    }
+</style>
+
+<h2>Müşteri Listesi</h2>
+
+<p class="text-muted">
+    Mağazamıza kayıt olan müşteriler
+</p>
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped"
+           id="musteriTablosu">
+
+        <thead>
+
+            <tr>
+                <th>Müşteri ID</th>
+                <th>Ad Soyad</th>
+                <th>E-posta</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var musteri in Model)
+            {
+                <tr>
+
+                    <td>@musteri.KullaniciId</td>
+
+                    <td>@musteri.AdSoyad</td>
+
+                    <td>@musteri.Email</td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        $(document).ready(function () {
+
+            $('#musteriTablosu').DataTable({
+
+                // Turkce tablo ayarlari
+
+                language: {
+
+                    emptyTable: "Henüz müşteri bulunmuyor.",
+
+                    info: "Toplam _TOTAL_ kayıt | _START_ - _END_",
+
+                    infoEmpty: "Kayıt bulunmuyor.",
+
+                    infoFiltered: "(_MAX_ kayıt içerisinden filtrelendi)",
+
+                    infoPostFix: "",
+
+                    lengthMenu: "_MENU_ kayıt göster",
+
+                    search: "Ara:",
+
+                    searchPlaceholder: "Müşteri ara...",
+
+                    zeroRecords: "Aramanıza uygun müşteri bulunamadı.",
+
+                    paginate: {
+
+                        first: "«",
+
+                        last: "»",
+
+                        next: "›",
+
+                        previous: "‹"
+
+                    }
+
+                },
+
+                pagingType: "simple_numbers",
+
+                autoWidth: false
+
+            });
+
+        });
+
+    </script>
+
+}

@@ -1,0 +1,52 @@
+﻿@model MagazaProjesi.Models.Urun
+
+<h2>Yeni Ürün Ekle</h2>
+
+<form asp-action="Ekle" method="post"
+      enctype="multipart/form-data">
+
+    <div asp-validation-summary="All"
+         class="text-danger"></div>
+
+    <label>Ürün Adı</label>
+    <input asp-for="UrunAdi"
+           class="form-control" required />
+    <br />
+
+    <label>Kategori</label>
+    <select asp-for="KategoriId"
+            asp-items="ViewBag.KategoriListesi"
+            class="form-control" required>
+        <option value="">Kategori Seçiniz</option>
+    </select>
+    <br />
+
+    <label>Fiyat</label>
+    <input asp-for="Fiyat"
+           class="form-control" required />
+    <br />
+
+    <label>Stok</label>
+    <input asp-for="Stok"
+           class="form-control" required />
+    <br />
+
+    <label>Açıklama</label>
+    <textarea asp-for="Aciklama"
+              class="form-control" required></textarea>
+    <br />
+
+    <label>Ürün Fotoğrafı</label>
+    <input type="file" name="Fotograf"
+           class="form-control" accept="image/*" />
+    <br />
+
+    <button type="submit" class="btn btn-success">
+        Kaydet
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        İptal
+    </a>
+
+</form>

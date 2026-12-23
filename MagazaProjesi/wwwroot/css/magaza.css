@@ -1,0 +1,201 @@
+﻿
+/* Genel sayfa tasarimi */
+
+body {
+    background-color: #ffffff;
+    color: #172840;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3, h4, h5 {
+    font-weight: 600;
+    letter-spacing: -0.4px;
+}
+
+/* Ust menu */
+
+.site-menu {
+    background-color: #172840;
+    padding: 20px 0;
+}
+
+.site-logo {
+    color: #dfc18c !important;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.site-menu .nav-link {
+    color: #f1f1f1;
+    margin-right: 18px;
+    font-weight: 400;
+}
+
+    .site-menu .nav-link:hover {
+        color: #dfc18c;
+    }
+
+/* Buton tasarimlari */
+
+.btn {
+    border-radius: 7px;
+    font-weight: 500;
+    padding: 9px 18px;
+}
+
+.btn-magaza {
+    background-color: #172840;
+    color: white;
+    border: 1px solid #172840;
+}
+
+    .btn-magaza:hover {
+        background-color: #304662;
+        color: white;
+    }
+
+.btn-altin {
+    background-color: #dfc18c;
+    color: #172840;
+    border: 1px solid #dfc18c;
+}
+
+    .btn-altin:hover {
+        background-color: #c4a267;
+        color: #172840;
+    }
+
+/* Form alanlari */
+
+.form-control,
+.form-select {
+    border: 1px solid #dce0e5;
+    border-radius: 7px;
+    padding: 11px 14px;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #b69a67;
+        box-shadow: 0 0 0 3px #dfc18c30;
+    }
+
+/* Ana sayfa tanitim alani */
+
+.tanitim-alani {
+    background-color: #f8f7f4;
+    padding: 60px 25px;
+    margin: 30px 0;
+    border-radius: 12px;
+}
+
+    .tanitim-alani h1 {
+        font-size: 40px;
+        font-weight: 600;
+    }
+
+.altin-yazi {
+    color: #9b793e;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+/* Kategori butonlari */
+
+.kategori-buton {
+    color: #172840;
+    border: 1px solid #e0e3e7;
+    background-color: white;
+}
+
+    .kategori-buton:hover,
+    .kategori-buton.aktif {
+        background-color: #172840;
+        color: white;
+    }
+
+/* Urun kartlari */
+
+.urun-karti {
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+    .urun-karti:hover {
+        box-shadow: 0 6px 20px #17284012;
+    }
+
+.urun-resmi {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    padding: 20px;
+}
+
+.urun-fiyat {
+    color: #172840;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.urun-karti .card-footer {
+    background-color: white;
+    border-top: none;
+}
+
+.card {
+    border-color: #e8e8e8;
+    border-radius: 12px;
+}
+
+/* Sayfalama */
+
+.pagination {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+}
+
+    .pagination li a,
+    .pagination li span {
+        display: block;
+        padding: 8px 14px;
+        border: 1px solid #dddddd;
+        border-radius: 6px;
+        color: #172840;
+        text-decoration: none;
+    }
+
+    .pagination .active a,
+    .pagination .active span {
+        background-color: #172840;
+        color: white;
+    }
+
+/* Alt bilgi alani */
+
+.site-footer {
+    background-color: #172840;
+    color: #e2e5e9;
+    text-align: center;
+    padding: 35px;
+    margin-top: 50px;
+}
+
+    .site-footer h4 {
+        color: #dfc18c;
+        letter-spacing: 3px;
+    }

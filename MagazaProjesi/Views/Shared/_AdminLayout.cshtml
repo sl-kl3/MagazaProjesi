@@ -1,0 +1,346 @@
+﻿@{
+    var aktifController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Mağaza Yönetim Paneli</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/2.0.1/css/dataTables.dataTables.min.css" />
+
+    <script src="~/Content/ckeditor/ckeditor.js"></script>
+
+    <style>
+
+        /* Genel tasarim */
+
+        body {
+            background-color: #f7f8fa;
+            color: #172840;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        h2, h3, h4, h5 {
+            font-weight: 600;
+        }
+
+        /* Sol yonetim menusu */
+
+        .sol-menu {
+            width: 230px;
+            height: 100vh;
+            background-color: #172840;
+            position: fixed;
+            color: white;
+            padding: 25px 18px;
+            overflow-y: auto;
+        }
+
+            .sol-menu h4 {
+                color: #dfc18c;
+                letter-spacing: 3px;
+                font-weight: 600;
+            }
+
+            .sol-menu p {
+                color: #b8c2d0;
+                font-size: 14px;
+            }
+
+            .sol-menu a {
+                display: block;
+                color: #e5e9ef;
+                padding: 11px 14px;
+                text-decoration: none;
+                margin-bottom: 5px;
+                border-radius: 7px;
+            }
+
+                .sol-menu a:hover {
+                    background-color: #304662;
+                }
+
+                .sol-menu a.aktif {
+                    background-color: #304662;
+                    color: #dfc18c;
+                    border-left: 3px solid #dfc18c;
+                }
+
+        /* Sayfa icerigi */
+
+        .icerik {
+            margin-left: 230px;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .ust-menu {
+            background-color: white;
+            padding: 18px 22px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            border: 1px solid #e5e8ec;
+        }
+
+        .icerik h2 {
+            color: #172840;
+            margin-bottom: 20px;
+        }
+
+        /* Istatistik kartlari */
+
+        .istatistik-karti {
+            background-color: white;
+            border: 1px solid #e5e8ec;
+            border-top: 3px solid #dfc18c;
+            border-radius: 10px;
+            padding: 24px;
+            height: 100%;
+            color: #172840;
+            transition: box-shadow 0.2s;
+        }
+
+            .istatistik-karti:hover {
+                box-shadow: 0 5px 18px #17284012;
+            }
+
+        .istatistik-baslik {
+            color: #727b88;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .istatistik-sayi {
+            font-size: 34px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Tablo tasarimi */
+
+        .table-responsive {
+            background-color: white;
+            padding: 18px;
+            border: 1px solid #e5e8ec;
+            border-radius: 10px;
+        }
+
+        .table {
+            background-color: white;
+            font-size: 14px;
+        }
+
+            .table thead th {
+                background-color: #eef1f5;
+                color: #172840;
+                font-weight: 600;
+                padding: 12px;
+            }
+
+            .table td {
+                vertical-align: middle;
+                overflow-wrap: anywhere;
+                padding: 12px;
+            }
+
+            .table img {
+                border-radius: 6px;
+            }
+
+        /* Ortak buton tasarimlari */
+
+        .btn {
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .btn-primary,
+        .btn-success,
+        .btn-warning,
+        .btn-info {
+            background-color: #172840;
+            border-color: #172840;
+            color: white;
+        }
+
+            .btn-primary:hover,
+            .btn-success:hover,
+            .btn-warning:hover,
+            .btn-info:hover {
+                background-color: #304662;
+                border-color: #304662;
+                color: white;
+            }
+
+        .btn-danger {
+            background-color: #fff7f7;
+            border-color: #d7aaaa;
+            color: #a34d4d;
+        }
+
+            .btn-danger:hover {
+                background-color: #a34d4d;
+                border-color: #a34d4d;
+                color: white;
+            }
+
+        .btn-secondary {
+            background-color: white;
+            border-color: #d4d9df;
+            color: #172840;
+        }
+
+            .btn-secondary:hover {
+                background-color: #eef1f5;
+                border-color: #d4d9df;
+                color: #172840;
+            }
+
+        .sol-menu .btn-danger {
+            background-color: transparent;
+            border-color: #a77c7c;
+            color: #e4bcbc;
+        }
+
+            .sol-menu .btn-danger:hover {
+                background-color: #a34d4d;
+                color: white;
+            }
+
+        /* Form tasarimi */
+
+        .form-control,
+        .form-select {
+            border: 1px solid #dce0e5;
+            border-radius: 7px;
+            padding: 10px 14px;
+        }
+
+            .form-control:focus,
+            .form-select:focus {
+                border-color: #b69a67;
+                box-shadow: 0 0 0 3px #dfc18c30;
+            }
+
+        .card {
+            border-color: #e5e8ec;
+            border-radius: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    @* Sol yonetim menusu *@
+
+    <div class="sol-menu">
+
+        <h4>MAĞAZA</h4>
+
+        <p>Yönetim Paneli</p>
+
+        <hr />
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="@(aktifController == "Admin" ? "aktif" : "")">
+            Ana Panel
+        </a>
+
+        <a asp-controller="Urun"
+           asp-action="Index"
+           class="@(aktifController == "Urun" ? "aktif" : "")">
+            Ürünler
+        </a>
+
+        <a asp-controller="Kategori"
+           asp-action="Index"
+           class="@(aktifController == "Kategori" ? "aktif" : "")">
+            Kategoriler
+        </a>
+
+        <a asp-controller="Musteri"
+           asp-action="Index"
+           class="@(aktifController == "Musteri" ? "aktif" : "")">
+            Müşteriler
+        </a>
+
+        <a asp-controller="Hakkimizda"
+           asp-action="Guncelle"
+           class="@(aktifController == "Hakkimizda" ? "aktif" : "")">
+            Hakkımızda
+        </a>
+
+        <a asp-controller="Iletisim"
+           asp-action="Mesajlar"
+           class="@(aktifController == "Iletisim" ? "aktif" : "")">
+            Gelen Mesajlar
+        </a>
+
+        <a asp-controller="SiteBilgileri"
+           asp-action="Index"
+           class="@(aktifController == "SiteBilgileri" ? "aktif" : "")">
+            Site Bilgileri
+        </a>
+
+        <hr />
+
+        <a asp-controller="Home"
+           asp-action="Index">
+            Siteye Git
+        </a>
+
+        <form asp-controller="Login"
+              asp-action="Cikis"
+              method="post">
+
+            <button type="submit"
+                    class="btn btn-danger w-100">
+                Çıkış Yap
+            </button>
+
+        </form>
+
+    </div>
+
+    @* Sayfa icerigi *@
+
+    <div class="icerik">
+
+        <div class="ust-menu">
+
+            Hoş geldiniz,
+            <strong>@User.Identity?.Name</strong>
+
+        </div>
+
+        @RenderBody()
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.datatables.net/2.0.1/js/dataTables.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

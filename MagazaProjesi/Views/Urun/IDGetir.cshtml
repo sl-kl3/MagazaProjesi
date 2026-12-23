@@ -1,0 +1,91 @@
+﻿@model MagazaProjesi.Models.Urun
+
+<h2>Ürün Güncelle</h2>
+
+<form asp-action="Guncelle"
+      method="post"
+      enctype="multipart/form-data">
+
+    <div asp-validation-summary="All"
+         class="text-danger"></div>
+
+    <input type="hidden" asp-for="UrunId" />
+
+    <div class="mb-3">
+        <label>Ürün Adı</label>
+        <input asp-for="UrunAdi"
+               class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Kategori</label>
+
+        <select asp-for="KategoriId"
+                asp-items="ViewBag.KategoriListesi"
+                class="form-select" required>
+
+            <option value="">Kategori Seçiniz</option>
+
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Fiyat</label>
+        <input asp-for="Fiyat"
+               class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Stok</label>
+        <input asp-for="Stok"
+               class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Açıklama</label>
+        <textarea asp-for="Aciklama"
+                  class="form-control"
+                  rows="4" required></textarea>
+    </div>
+
+    <div class="mb-3">
+
+        <label>Mevcut Fotoğraf</label>
+
+        <div class="mt-2">
+
+            @if (!string.IsNullOrEmpty(Model.Resim))
+            {
+                <img src="@Model.Resim"
+                     width="120"
+                     alt="@Model.UrunAdi" />
+            }
+            else
+            {
+                <p>Fotoğraf bulunmuyor.</p>
+            }
+
+        </div>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Yeni Fotoğraf</label>
+
+        <input type="file"
+               name="Fotograf"
+               accept="image/*"
+               class="form-control" />
+
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Kaydet
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        İptal
+    </a>
+
+</form>

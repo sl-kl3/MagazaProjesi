@@ -1,0 +1,29 @@
+﻿@using Ganss.Xss
+@model MagazaProjesi.Models.Hakkimizda
+
+@{
+    Layout = "_SiteLayout";
+
+    // HTML icerigini guvenli hale getir
+    var temizleyici = new HtmlSanitizer();
+
+    var temizAciklama = temizleyici.Sanitize(
+        Model?.Aciklama ?? "");
+}
+
+<div class="card p-4">
+
+    <h2 class="mb-4">Hakkımızda</h2>
+
+    @if (!string.IsNullOrWhiteSpace(Model?.Aciklama))
+    {
+        <div>
+            @Html.Raw(temizAciklama)
+        </div>
+    }
+    else
+    {
+        <p>Mağazamıza hoş geldiniz.</p>
+    }
+
+</div>

@@ -1,0 +1,198 @@
+﻿@model List<MagazaProjesi.Models.Kategori>
+
+<style>
+
+    /* Kategori tablosu */
+
+    #kategoriTablosu {
+        width: 100% !important;
+        font-size: 14px;
+    }
+
+        #kategoriTablosu th,
+        #kategoriTablosu td {
+            padding: 10px;
+            vertical-align: middle;
+        }
+
+    /* Islem butonlari */
+
+    .islem-butonlari {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+        .islem-butonlari .btn {
+            min-width: 85px;
+            font-size: 13px;
+            padding: 6px 12px;
+        }
+
+        .islem-butonlari .btn-danger {
+            color: #963838;
+            border-color: #c88e8e;
+        }
+
+            .islem-butonlari .btn-danger:hover {
+                color: white;
+            }
+
+    /* DataTables alt bilgileri */
+
+    .dt-info {
+        font-size: 13px;
+        color: #727b88;
+    }
+
+    .dt-paging {
+        font-size: 13px;
+    }
+</style>
+
+<h2>Kategori Listesi</h2>
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Hata"]
+    </div>
+}
+
+<a asp-action="Ekle"
+   class="btn btn-primary mb-3">
+
+    Yeni Kategori Ekle
+
+</a>
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped"
+           id="kategoriTablosu">
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Kategori Adı</th>
+                <th>İşlemler</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var kategori in Model)
+            {
+                <tr>
+
+                    <td>@kategori.KategoriId</td>
+
+                    <td>@kategori.KategoriAdi</td>
+
+                    <td>
+
+                        <div class="islem-butonlari">
+
+                            <a asp-action="IDGetir"
+                               asp-route-id="@kategori.KategoriId"
+                               class="btn btn-primary btn-sm">
+
+                                Güncelle
+
+                            </a>
+
+                            <form asp-action="Sil"
+                                  method="post"
+                                  class="m-0"
+                                  onsubmit="return confirm('Silmek istediğinize emin misiniz?');">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@kategori.KategoriId" />
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+
+                                    Sil
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        $(document).ready(function () {
+
+            $('#kategoriTablosu').DataTable({
+
+                // Turkce tablo ayarlari
+
+                language: {
+
+                    emptyTable: "Henüz kategori bulunmuyor.",
+
+                    info: "Toplam _TOTAL_ kayıt | _START_ - _END_",
+
+                    infoEmpty: "Kayıt bulunmuyor.",
+
+                    infoFiltered: "(_MAX_ kayıt içerisinden filtrelendi)",
+
+                    infoPostFix: "",
+
+                    lengthMenu: "_MENU_ kayıt göster",
+
+                    search: "Ara:",
+
+                    searchPlaceholder: "Kategori ara...",
+
+                    zeroRecords: "Aramanıza uygun kategori bulunamadı.",
+
+                    paginate: {
+
+                        first: "«",
+
+                        last: "»",
+
+                        next: "›",
+
+                        previous: "‹"
+
+                    }
+
+                },
+
+                pagingType: "simple_numbers",
+
+                autoWidth: false,
+
+                columnDefs: [
+
+                    { orderable: false, targets: [2] }
+
+                ]
+
+            });
+
+        });
+
+    </script>
+
+}

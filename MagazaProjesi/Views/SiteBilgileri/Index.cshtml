@@ -1,0 +1,59 @@
+﻿@model MagazaProjesi.Models.SiteBilgileri
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<h2>Site Bilgileri</h2>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mesaj"]
+    </div>
+}
+
+<form asp-action="Guncelle" method="post">
+
+    <div asp-validation-summary="All"
+         class="text-danger"></div>
+
+    <input type="hidden" asp-for="SiteBilgileriId" />
+
+    <div class="mb-3">
+        <label>Telefon</label>
+        <input asp-for="Telefon" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>E-posta</label>
+        <input asp-for="MailAdresi"
+               type="email"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Facebook</label>
+        <input asp-for="Facebook" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>X</label>
+        <input asp-for="X" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Instagram</label>
+        <input asp-for="Instagram" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Youtube</label>
+        <input asp-for="Youtube" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Kaydet
+    </button>
+
+</form>

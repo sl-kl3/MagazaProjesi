@@ -1,0 +1,132 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Giriş Yap | Mağaza</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/login.css" />
+
+</head>
+
+<body>
+
+    <div class="login-kutu">
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="login-logo">
+
+            MAĞAZA
+
+        </a>
+
+        <h2 class="login-baslik">
+            Hoş geldiniz
+        </h2>
+
+        <p class="login-aciklama">
+            Hesabınıza giriş yapın.
+        </p>
+
+        @* Basari mesaji *@
+
+        @if (TempData["Mesaj"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Mesaj"]
+            </div>
+        }
+
+        @* Hatali giris mesaji *@
+
+        @if (ViewBag.Uyari != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Uyari
+            </div>
+        }
+
+        @* Giris formu *@
+
+        <form asp-action="GirisYap" method="post">
+
+            <div class="mb-3">
+
+                <label for="Email" class="form-label">
+                    E-posta adresi
+                </label>
+
+                <input type="email"
+                       id="Email"
+                       name="Email"
+                       class="form-control"
+                       placeholder="E-posta adresiniz"
+                       autocomplete="email"
+                       required />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="Sifre" class="form-label">
+                    Şifre
+                </label>
+
+                <input type="password"
+                       id="Sifre"
+                       name="Sifre"
+                       class="form-control"
+                       placeholder="Şifreniz"
+                       autocomplete="current-password"
+                       required />
+
+            </div>
+
+            <button type="submit"
+                    class="btn login-buton">
+
+                Giriş Yap
+
+            </button>
+
+        </form>
+
+        <div class="login-alt">
+
+            Hesabınız yok mu?
+
+            <a asp-action="KayitOl">
+                Kayıt Ol
+            </a>
+
+        </div>
+
+        <hr />
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="magazaya-don">
+
+            ← Mağazaya Dön
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>

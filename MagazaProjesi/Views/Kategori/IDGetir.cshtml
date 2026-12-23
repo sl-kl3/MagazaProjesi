@@ -1,0 +1,29 @@
+﻿@model MagazaProjesi.Models.Kategori
+
+<h2>Kategori Güncelle</h2>
+
+<form asp-action="Guncelle" method="post">
+
+    <div asp-validation-summary="All"
+         class="text-danger"></div>
+
+    <input type="hidden" asp-for="KategoriId" />
+
+    <div class="mb-3">
+
+        <label>Kategori Adı</label>
+
+        <input asp-for="KategoriAdi"
+               class="form-control" required />
+
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Kaydet
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        İptal
+    </a>
+
+</form>

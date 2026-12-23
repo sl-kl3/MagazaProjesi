@@ -1,0 +1,145 @@
+﻿@model MagazaProjesi.Models.Kullanici
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Kayıt Ol | Mağaza</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/login.css" />
+
+</head>
+
+<body>
+
+    <div class="login-kutu">
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="login-logo">
+
+            MAĞAZA
+
+        </a>
+
+        <h2 class="login-baslik">
+            Hesap Oluştur
+        </h2>
+
+        <p class="login-aciklama">
+            Mağazamıza katılmak için kayıt olun.
+        </p>
+
+        @* Basari mesaji *@
+
+        @if (TempData["Mesaj"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Mesaj"]
+            </div>
+        }
+
+        @* Kayit formu *@
+
+        <form asp-action="KayitOl" method="post">
+
+            <div asp-validation-summary="All"
+                 class="text-danger"></div>
+
+            <div class="mb-3">
+
+                <label asp-for="AdSoyad"
+                       class="form-label">
+                    Ad Soyad
+                </label>
+
+                <input asp-for="AdSoyad"
+                       class="form-control"
+                       placeholder="Adınız ve soyadınız"
+                       autocomplete="name"
+                       required />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="Email"
+                       class="form-label">
+                    E-posta adresi
+                </label>
+
+                <input asp-for="Email"
+                       type="email"
+                       class="form-control"
+                       placeholder="E-posta adresiniz"
+                       autocomplete="email"
+                       required />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="Sifre"
+                       class="form-label">
+                    Şifre
+                </label>
+
+                <input type="password"
+                       id="Sifre"
+                       name="Sifre"
+                       class="form-control"
+                       placeholder="En az 6 karakter"
+                       autocomplete="new-password"
+                       minlength="6"
+                       required />
+
+            </div>
+
+            <button type="submit"
+                    class="btn login-buton">
+
+                Kayıt Ol
+
+            </button>
+
+        </form>
+
+        <div class="login-alt">
+
+            Zaten hesabınız var mı?
+
+            <a asp-action="GirisYap">
+                Giriş Yap
+            </a>
+
+        </div>
+
+        <hr />
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="magazaya-don">
+
+            ← Mağazaya Dön
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>

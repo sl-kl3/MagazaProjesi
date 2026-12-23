@@ -1,0 +1,129 @@
+﻿
+/* Genel sayfa tasarimi */
+
+body {
+    margin: 0;
+    background-color: #f6f7f9;
+    color: #172840;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+/* Giris ve kayit kutusu */
+
+.login-kutu {
+    background-color: white;
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    border: 1px solid #e5e8ec;
+    border-radius: 15px;
+    box-shadow: 0 8px 35px #1728400d;
+}
+
+/* Magaza logosu */
+
+.login-logo {
+    display: block;
+    color: #a88a52;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-decoration: none;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+    .login-logo:hover {
+        color: #172840;
+    }
+
+/* Basliklar */
+
+.login-baslik {
+    font-size: 27px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-aciklama {
+    color: #808793;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Form alanlari */
+
+.form-label {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-control {
+    border: 1px solid #dce0e5;
+    border-radius: 7px;
+    padding: 12px 14px;
+    font-size: 14px;
+}
+
+    .form-control:focus {
+        border-color: #b69a67;
+        box-shadow: 0 0 0 3px #dfc18c30;
+    }
+
+/* Giris ve kayit butonu */
+
+.login-buton {
+    background-color: #172840;
+    border: 1px solid #172840;
+    color: white;
+    border-radius: 7px;
+    width: 100%;
+    padding: 12px;
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+    .login-buton:hover {
+        background-color: #304662;
+        color: white;
+    }
+
+/* Alt baglantilar */
+
+.login-alt {
+    text-align: center;
+    color: #727b88;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+    .login-alt a {
+        color: #172840;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .login-alt a:hover {
+            text-decoration: underline;
+        }
+
+.magazaya-don {
+    display: block;
+    text-align: center;
+    color: #727b88;
+    font-size: 13px;
+    text-decoration: none;
+    margin-top: 22px;
+}
+
+    .magazaya-don:hover {
+        color: #172840;
+    }

@@ -1,0 +1,143 @@
+﻿@model MagazaProjesi.Models.Iletisim
+
+@{
+    Layout = "_SiteLayout";
+
+    var siteBilgileri =
+        ViewBag.SiteBilgileri as MagazaProjesi.Models.SiteBilgileri;
+}
+
+<h2>İletişim</h2>
+
+<p>Görüş ve önerilerinizi bize iletebilirsiniz.</p>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mesaj"]
+    </div>
+}
+
+<div class="row">
+
+    <div class="col-md-8 mb-3">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h4>Bize Mesaj Gönderin</h4>
+
+                <hr />
+
+                <form asp-action="Index" method="post">
+
+                    <div asp-validation-summary="All"
+                         class="text-danger"></div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label>Ad</label>
+                            <input asp-for="Ad"
+                                   class="form-control" required />
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Soyad</label>
+                            <input asp-for="Soyad"
+                                   class="form-control" required />
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label>E-posta</label>
+                        <input asp-for="MailAdresi"
+                               type="email"
+                               class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Konu</label>
+                        <input asp-for="Konu"
+                               class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Mesajınız</label>
+                        <textarea asp-for="Mesaj"
+                                  class="form-control"
+                                  rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Mesaj Gönder
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-3">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h4>İletişim Bilgileri</h4>
+
+                <hr />
+
+                @if (siteBilgileri != null)
+                {
+                    <p>
+                        <strong>Telefon:</strong><br />
+                        @siteBilgileri.Telefon
+                    </p>
+
+                    <p>
+                        <strong>E-posta:</strong><br />
+                        @siteBilgileri.MailAdresi
+                    </p>
+
+                    <hr />
+
+                    <h5>Sosyal Medya</h5>
+
+                    @if (!string.IsNullOrWhiteSpace(siteBilgileri.Facebook))
+                    {
+                        <p>Facebook: @siteBilgileri.Facebook</p>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(siteBilgileri.X))
+                    {
+                        <p>X: @siteBilgileri.X</p>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(siteBilgileri.Instagram))
+                    {
+                        <p>Instagram: @siteBilgileri.Instagram</p>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(siteBilgileri.Youtube))
+                    {
+                        <p>Youtube: @siteBilgileri.Youtube</p>
+                    }
+                }
+                else
+                {
+                    <p>İletişim bilgileri henüz eklenmedi.</p>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
